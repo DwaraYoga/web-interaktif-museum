@@ -1,4 +1,4 @@
-﻿# Media Interaktif Museum Gumuk Pasir
+# Media Interaktif Museum Gumuk Pasir
 
 ## Gambaran proyek
 
@@ -22,8 +22,8 @@ npm start
 
 ### Membuka aplikasi dan dashboard
 
-- Buka [menu pengunjung](http://127.0.0.1:4380/) di browser komputer yang menjalankan server.
-- Buka [dashboard staf](http://127.0.0.1:4380/admin/) dan masukkan kunci dari file lokal `data/admin.key`. Server membuat kunci ini saat pertama kali dijalankan.
+- Buka [menu pengunjung](http://127.0.0.1:8001/) di browser komputer yang menjalankan server.
+- Buka [dashboard staf](http://127.0.0.1:8001/admin/) dan masukkan kunci dari file lokal `data/admin.key`. Server membuat kunci ini saat pertama kali dijalankan.
 - Saat pertama kali dijalankan, server juga menyiapkan konten contoh di `data/content.json`. Gambar unggahan staf tersimpan di `data/uploads/`.
 
 ### Menjalankan ulang dan memperbarui aplikasi
@@ -50,7 +50,7 @@ $env:HOST = '0.0.0.0'
 npm start
 ```
 
-Cari alamat IPv4 jaringan lokal mini PC dengan `hostname -I` di Linux Mint atau `ipconfig` di Windows. Dari komputer staf di jaringan yang sama, buka alamat seperti `http://192.168.1.50:4380/admin/` dengan mengganti `192.168.1.50` sesuai IP mini PC. Browser pengunjung di mini PC tetap dapat memakai `http://127.0.0.1:4380/`.
+Cari alamat IPv4 jaringan lokal mini PC dengan `hostname -I` di Linux Mint atau `ipconfig` di Windows. Dari komputer staf di jaringan yang sama, buka alamat seperti `http://192.168.1.50:8001/admin/` dengan mengganti `192.168.1.50` sesuai IP mini PC. Browser pengunjung di mini PC tetap dapat memakai `http://127.0.0.1:8001/`.
 
 ## Data dummy untuk versi awal
 

@@ -31,8 +31,8 @@ npm start
 
 Saat build, Sharp menyiapkan foto udara dan Astro menghasilkan halaman di `dist/`. Server Fastify kemudian menyajikan halaman dan layanan konten lokal. Biarkan terminal berjalan selama aplikasi digunakan.
 
-- Buka [menu pengunjung](http://127.0.0.1:4380/) di browser mini PC.
-- Buka [dashboard staf](http://127.0.0.1:4380/admin/) dan masukkan kunci yang tersimpan di `data/admin.key`. Server membuat kunci tersebut jika berkasnya belum ada.
+- Buka [menu pengunjung](http://127.0.0.1:8001/) di browser mini PC.
+- Buka [dashboard staf](http://127.0.0.1:8001/admin/) dan masukkan kunci yang tersimpan di `data/admin.key`. Server membuat kunci tersebut jika berkasnya belum ada.
 
 ### Penggunaan harian
 
@@ -46,7 +46,7 @@ Saat build, Sharp menyiapkan foto udara dan Astro menghasilkan halaman di `dist/
 
 ### Akses dari komputer staf
 
-Server secara bawaan memakai `127.0.0.1` dan port `4380`. Untuk mengizinkan akses dari komputer lain, hentikan server lokal lalu jalankan salah satu perintah berikut pada mini PC di jaringan museum.
+Server secara bawaan memakai `127.0.0.1` dan port `8001`. Untuk mengizinkan akses dari komputer lain, hentikan server lokal lalu jalankan salah satu perintah berikut pada mini PC di jaringan museum.
 
 **Linux Mint**
 
@@ -61,7 +61,46 @@ $env:HOST = '0.0.0.0'
 npm start
 ```
 
-Cari alamat IP lokal mini PC dengan `hostname -I` di Linux Mint atau `ipconfig` di Windows. Misalnya, jika alamatnya `192.168.1.50`, buka `http://192.168.1.50:4380/admin/` dari komputer staf. Gunakan alamat mini PC yang sebenarnya dan pastikan jaringan mengizinkan akses ke port tersebut. Port dapat diubah melalui variabel lingkungan `PORT`.
+Cari alamat IP lokal mini PC dengan `hostname -I` di Linux Mint atau `ipconfig` di Windows. Misalnya, jika alamatnya `192.168.1.50`, buka `http://192.168.1.50:8001/admin/` dari komputer staf. Gunakan alamat mini PC yang sebenarnya dan pastikan jaringan mengizinkan akses ke port tersebut. Port dapat diubah melalui variabel lingkungan `PORT`.
+
+## Deployment dengan PM2 di Linux Mint
+
+Gunakan akun Linux yang akan menjalankan aplikasi sehari-hari. Pastikan akun tersebut bisa menulis ke folder `data/`. Konfigurasi [ecosystem.config.cjs](ecosystem.config.cjs) menjalankan satu proses Fastify dengan direktori kerja di folder proyek. Satu proses menjaga konsistensi sesi staf dan penulisan ke `data/content.json`.
+
+### Pemasangan pertama
+
+Siapkan folder foto udara sesuai bagian persiapan pertama. Jika server sedang dijalankan lewat `npm start`, hentikan dengan **Ctrl+C** sebelum memulai PM2. Jalankan dari direktori proyek di mini PC.
+
+```bash
+npm install -g pm2
+npm ci
+npm run build
+pm2 start ecosystem.config.cjs
+pm2 status
+curl -I http://127.0.0.1:8001/
+```
+
+Pastikan status aplikasi **online** dan respons HTTP **200**. Konfigurasi PM2 menggunakan `HOST=0.0.0.0` agar staf bisa membuka dashboard dari jaringan museum. Gunakan `http://127.0.0.1:8001/` di TV dan `http://IP-MINI-PC:8001/admin/` di komputer staf. Ganti `IP-MINI-PC` dengan alamat jaringan mini PC.
+
+### Menjalankan server otomatis saat boot
+
+1. Jalankan `pm2 startup systemd` sebagai akun yang menjalankan aplikasi.
+2. Salin dan jalankan perintah `sudo` yang dicetak PM2 agar systemd memakai akun dan lokasi Node.js yang benar.
+3. Jalankan `pm2 save` dari akun semula untuk menyimpan daftar proses.
+4. Setelah mini PC dinyalakan ulang, periksa `pm2 status` dan buka menu pengunjung. Pengaturan browser agar terbuka otomatis di TV dilakukan terpisah melalui aplikasi startup Linux Mint.
+
+### Pengelolaan harian
+
+| Kebutuhan | Perintah |
+| --- | --- |
+| Periksa log | `pm2 logs museum-gumuk-pasir --lines 50` |
+| Hentikan sementara | `pm2 stop museum-gumuk-pasir` |
+| Jalankan kembali | `pm2 restart museum-gumuk-pasir` |
+| Ubah port atau alamat server | Sunting `PORT` atau `HOST` di `ecosystem.config.cjs`, lalu jalankan `pm2 restart ecosystem.config.cjs --update-env` dan `pm2 save`. |
+
+Saat memperbarui aplikasi, hentikan proses lewat PM2, jalankan `npm ci` jika dependensi berubah, jalankan `npm run build`, lalu mulai ulang proses lewat PM2. Perubahan konten melalui dashboard berlaku tanpa restart.
+
+Rujukan resmi tersedia di [konfigurasi aplikasi PM2](https://pm2.keymetrics.io/docs/usage/application-declaration/) dan [pengaturan startup PM2](https://pm2.keymetrics.io/docs/usage/startup/).
 
 ## Mengelola konten
 
