@@ -1,0 +1,20 @@
+{
+  "name": "museum-gumuk-pasir",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prebuild": "node prepare-photos.mjs",
+    "build": "astro build",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5",
+    "astro": "^6.4.8",
+    "@astrojs/svelte": "^8",
+    "svelte": "^5",
+    "fastify": "^5",
+    "@fastify/static": "^9",
+    "@lucide/svelte": "latest",
+    "@fontsource-variable/nunito": "latest"
+  }
+}

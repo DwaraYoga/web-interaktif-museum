@@ -1,0 +1,9 @@
+---
+import App from '../App.svelte'
+import '@fontsource-variable/nunito'
+import '../style.css'
+export function getStaticPaths(){
+ return [undefined,'kuis','simulasi-pembuatan-peta','peta-gumuk-pasir','admin'].map(page=>({params:{page}}))
+}
+---
+<html lang="id"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Museum Gumuk Pasir</title></head><body><App page={Astro.params.page || ''} client:load /></body></html>

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "gu-1976",
+    "order": 1,
+    "year": 1976,
+    "title": "Gumuk Pasir",
+    "source": "1. GU1976.png",
+    "image": "/aerial/1-1976.webp",
+    "published": true,
+    "note": "",
+    "points": []
+  },
+  {
+    "id": "gu-1992",
+    "order": 2,
+    "year": 1992,
+    "title": "Gumuk Pasir",
+    "source": "2. GU1992.jpg",
+    "image": "/aerial/2-1992.webp",
+    "published": true,
+    "note": "",
+    "points": []
+  },
+  {
+    "id": "gu-2009",
+    "order": 3,
+    "year": 2009,
+    "title": "Gumuk Pasir",
+    "source": "3. GU2009.jpg",
+    "image": "/aerial/3-2009.webp",
+    "published": true,
+    "note": "",
+    "points": []
+  },
+  {
+    "id": "gu-2014",
+    "order": 4,
+    "year": 2014,
+    "title": "Gumuk Pasir",
+    "source": "4. GU2014.jpg",
+    "image": "/aerial/4-2014.webp",
+    "published": true,
+    "note": "",
+    "points": []
+  },
+  {
+    "id": "gu-2015",
+    "order": 5,
+    "year": 2015,
+    "title": "Gumuk Pasir",
+    "source": "5. GU2015.jpg",
+    "image": "/aerial/5-2015.webp",
+    "published": true,
+    "note": "",
+    "points": []
+  },
+  {
+    "id": "gu-2017",
+    "order": 6,
+    "year": 2017,
+    "title": "Gumuk Pasir",
+    "source": "6. GU2017.jpg",
+    "image": "/aerial/6-2017.webp",
+    "published": true,
+    "note": "",
+    "points": []
+  },
+  {
+    "id": "gu-2019",
+    "order": 7,
+    "year": 2019,
+    "title": "Gumuk Pasir",
+    "source": "7. GU2019.jpg",
+    "image": "/aerial/7-2019.webp",
+    "published": true,
+    "note": "",
+    "points": []
+  },
+  {
+    "id": "gu-2020",
+    "order": 8,
+    "year": 2020,
+    "title": "Gumuk Pasir",
+    "source": "8. GU2020.jpg",
+    "image": "/aerial/8-2020.webp",
+    "published": true,
+    "note": "",
+    "points": []
+  },
+  {
+    "id": "gu-2021",
+    "order": 9,
+    "year": 2021,
+    "title": "Gumuk Pasir",
+    "source": "9. GU2021.jpg",
+    "image": "/aerial/9-2021.webp",
+    "published": true,
+    "note": "",
+    "points": []
+  },
+  {
+    "id": "gu-2022",
+    "order": 10,
+    "year": 2022,
+    "title": "Gumuk Pasir",
+    "source": "10. GU2022.jpg",
+    "image": "/aerial/10-2022.webp",
+    "published": true,
+    "note": "",
+    "points": []
+  }
+]

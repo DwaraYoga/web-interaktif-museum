@@ -1,0 +1,460 @@
+﻿* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    18px "Nunito Variable",
+    sans-serif;
+  color: #133f42;
+  background: #fcf6e8;
+  --deep: #124947;
+  --orange: #c04c23;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(
+      ellipse 75% 20% at 90% 110%,
+      #ebbb743b 99%,
+      transparent 100%
+    ),
+    radial-gradient(ellipse 65% 15% at 6% 104%, #f3d39a66 99%, transparent 100%);
+}
+header,
+.tools,
+.brand,
+.controls,
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+header,
+.caption {
+  justify-content: space-between;
+}
+header {
+  padding: clamp(18px, 3vh, 40px) 5vw;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+.brand {
+  font-weight: 900;
+  font-size: clamp(18px, 1.55vw, 28px);
+  letter-spacing: -0.04em;
+}
+.brand span,
+.caption span,
+.circle,
+.dot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  background: var(--deep);
+  color: white;
+}
+main {
+  width: min(90%, 1420px);
+  margin: auto;
+  text-align: center;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font-weight: 950;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: clamp(34px, 4.7vw, 86px);
+}
+h2 {
+  font-size: clamp(26px, 2.25vw, 44px);
+}
+em {
+  font-style: normal;
+  color: var(--orange);
+}
+p {
+  font-weight: 600;
+  color: #425c59;
+  line-height: 1.4;
+}
+.home > p {
+  font-size: clamp(18px, 1.6vw, 27px);
+  margin-top: 12px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2vw;
+  margin: clamp(28px, 5vh, 70px) auto 0;
+  max-width: min(100%, 157vh);
+}
+.card,
+.panel {
+  background: #fffefa;
+  border-radius: 28px;
+  box-shadow:
+    0 6px 0 #e4d7be,
+    0 15px 30px #58411a0e;
+  overflow: hidden;
+}
+.card {
+  text-align: left;
+  transition: transform 0.15s;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.art {
+  background-image: url("/menu.webp");
+  background-size: 304% auto;
+  background-position: 0 center;
+  height: auto;
+  aspect-ratio: 1.24;
+  background-repeat: no-repeat;
+}
+.card .art {
+  background-image: url("/menu-museum.webp");
+}
+.card:first-child .art {
+  background-position: 0.45% center !important;
+}
+.card:last-child .art {
+  background-position: 99.55% center !important;
+}
+.caption {
+  padding: clamp(16px, 1.8vw, 32px);
+  gap: 8px;
+}
+.caption h2 {
+  font-size: clamp(20px, 1.73vw, 31px);
+}
+.caption p {
+  font-size: clamp(15px, 1.2vw, 21px);
+  margin-top: 8px;
+}
+.caption span {
+  width: 42px;
+  height: 42px;
+}
+footer {
+  text-align: center;
+  padding: 3vh;
+  color: #796446;
+  font-size: 14px;
+  font-weight: 700;
+}
+button,
+.button {
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 18px;
+  background: var(--deep);
+  color: white;
+  border: 2px solid transparent;
+  touch-action: manipulation;
+}
+.light {
+  background: #fffdf6;
+  border-color: #dfd9c9;
+  color: var(--deep);
+}
+.circle {
+  padding: 0;
+}
+button:disabled:not(.canvas) {
+  opacity: 0.55;
+  cursor: default;
+}
+button:enabled:hover,
+.button:hover,
+.chosen {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 2px var(--orange);
+}
+.panel {
+  width: min(940px, 100%);
+  margin: 12px auto;
+  padding: clamp(20px, 3vw, 55px);
+}
+.panel > * + *,
+.map > * + * {
+  margin-top: 18px;
+}
+.thumb {
+  aspect-ratio: 1;
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  margin: auto;
+}
+.quiz img {
+  max-height: 21vh;
+  max-width: 100%;
+  border-radius: 16px;
+}
+.quiz p {
+  font-size: 1.25rem;
+}
+.choices,
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.choices button {
+  flex: 1;
+  font-size: 1.16rem;
+}
+.choices .right:disabled {
+  background: #c4f2ca;
+  opacity: 1;
+}
+.map {
+  font-weight: 800;
+}
+.canvas {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+}
+.canvas img {
+  display: block;
+  max-width: 100%;
+  max-height: 53vh;
+}
+.canvas svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.canvas i {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #143739;
+}
+.dot {
+  width: 24px;
+  height: 24px;
+}
+small {
+  display: block;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.editor {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 22px;
+  text-align: left;
+  width: 100%;
+  margin: 22px auto;
+}
+.editor > * {
+  margin: 0;
+  min-width: 0;
+}
+aside {
+  max-height: 70vh;
+  overflow: auto;
+  padding: 5px;
+}
+aside button {
+  width: 100%;
+  margin-bottom: 10px;
+  text-align: left;
+  justify-content: start;
+  overflow-wrap: anywhere;
+}
+label {
+  display: block;
+  font-weight: 800;
+  margin: 10px 0;
+}
+input:not([type="checkbox"]),
+select {
+  display: block;
+  width: 100%;
+  border: 1px solid #c5d0cb;
+  background: white;
+  font: inherit;
+  font-weight: 500;
+  padding: 9px;
+  border-radius: 10px;
+}
+[role="status"] {
+  font-weight: 800;
+}
+@media (max-width: 850px) {
+  .cards,
+  .editor {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+  }
+  .art {
+    height: auto;
+  }
+  header,
+  .tools {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  header {
+    justify-content: center;
+  }
+  .choices {
+    flex-direction: column;
+  }
+  aside {
+    max-height: 210px;
+  }
+}
+@media (min-width: 851px) {
+  body:has(.visitor) {
+    font-size: max(17px, min(1.4vw, 2.5vh));
+  }
+  body:has(.visitor) header {
+    padding: 1.9vh 4vw;
+  }
+  body:has(.visitor) footer {
+    padding: 1.6vh;
+    font-size: max(14px, 1.75vh);
+  }
+  .visitor {
+    width: 92%;
+  }
+  .brand {
+    font-size: 1.24em;
+  }
+  .circle,
+  .caption span {
+    width: 2.85em;
+    height: 2.85em;
+  }
+  .brand span {
+    width: 2.35em;
+    height: 2.35em;
+  }
+  .brand svg,
+  .circle svg,
+  .caption svg,
+  .controls svg,
+  .button svg {
+    width: 1.4em;
+    height: 1.4em;
+  }
+  .visitor h1 {
+    font-size: min(5.5vw, 9.2vh);
+  }
+  .visitor h2 {
+    font-size: 1.85em;
+  }
+  .home > p {
+    font-size: 1.3em;
+    margin-top: 1vh;
+  }
+  .cards {
+    gap: 1.6vw;
+    max-width: 174vh;
+    margin-top: 3.6vh;
+  }
+  .card .art {
+    width: 100%;
+    aspect-ratio: 1.07;
+    max-height: 41vh;
+  }
+  .caption {
+    padding: 1.1em;
+  }
+  .caption h2 {
+    font-size: min(1.88vw, 3.35vh);
+  }
+  .caption p {
+    font-size: 1em;
+    margin-top: 0.4em;
+  }
+  .visitor .quiz {
+    width: min(95%, 146vh);
+    padding: 4vh 3vw;
+    margin: auto;
+  }
+  .visitor .thumb {
+    width: 30vh;
+    height: 30vh;
+  }
+  .visitor .quiz p {
+    font-size: 1.35em;
+  }
+  .visitor .quiz button {
+    font-size: 1.3em;
+    padding: 0.8em 1.4em;
+  }
+  .visitor .choices button {
+    min-height: 12vh;
+    padding-inline: 0.5em;
+  }
+  .visitor .quiz > * + * {
+    margin-top: 2.2vh;
+  }
+  .visitor .map > * + * {
+    margin-top: 1.4vh;
+  }
+  .visitor .canvas img {
+    height: 61vh;
+    max-height: none;
+    width: auto;
+  }
+  .visitor .map:not(:has(> p)) .canvas img {
+    height: 66vh;
+  }
+  .visitor .controls {
+    gap: 0.65em;
+  }
+  .visitor .controls button,
+  body:has(.visitor) .button {
+    padding: 0.65em 1em;
+  }
+  .visitor .dot {
+    width: 1.3em;
+    height: 1.3em;
+  }
+  .visitor .canvas i {
+    width: 0.85em;
+    height: 0.85em;
+  }
+}
