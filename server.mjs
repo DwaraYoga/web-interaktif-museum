@@ -188,7 +188,7 @@ app.register(
   { prefix: "/api/staff" },
 );
 const url = await app.listen({
-  port: Number(process.env.PORT || 4380),
+  port: Number(process.env.PORT || 8001),
   host: process.env.HOST || "127.0.0.1",
 });
 console.log(url, "Kunci staf ada di data/admin.key");
