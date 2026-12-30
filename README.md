@@ -20,7 +20,7 @@ Target instalasi adalah mini PC Intel Celeron dengan RAM 8 GB dan Linux Mint. St
 
 1. Siapkan Node.js 22.19 atau lebih baru beserta npm. Periksa instalasi dengan `node -v` dan `npm -v`.
 2. Buka terminal di folder yang berisi `package.json` dan `server.mjs`.
-3. **Siapkan folder `foto udara gumuk pasir/` di direktori utama proyek sebelum build.** Folder sumber ini dikecualikan dari Git. Jika menggunakan hasil kloning repositori, salin folder tersebut dari arsip museum. Build memerlukan sedikitnya satu foto bernomor dengan tahun pada nama berkas.
+3. Pastikan `public/aerial/` berisi `index.json` dan semua foto WebP yang tercantum di dalamnya. Berkas ini sudah disertakan di Git. Folder `foto udara gumuk pasir/` hanya diperlukan untuk membuat ulang koleksi dari foto asli.
 4. Jalankan perintah berikut secara berurutan di terminal Linux Mint atau Windows PowerShell. Instalasi dependensi pertama memerlukan koneksi internet.
 
 ```sh
@@ -69,7 +69,7 @@ Gunakan akun Linux yang akan menjalankan aplikasi sehari-hari. Pastikan akun ter
 
 ### Pemasangan pertama
 
-Siapkan folder foto udara sesuai bagian persiapan pertama. Jika server sedang dijalankan lewat `npm start`, hentikan dengan **Ctrl+C** sebelum memulai PM2. Jalankan dari direktori proyek di mini PC.
+Periksa isi `public/aerial/` sesuai bagian persiapan pertama. Jika server sedang dijalankan lewat `npm start`, hentikan dengan **Ctrl+C** sebelum memulai PM2. Jalankan dari direktori proyek di mini PC.
 
 ```bash
 npm install -g pm2
@@ -81,6 +81,10 @@ curl -I http://127.0.0.1:8001/
 ```
 
 Pastikan status aplikasi **online** dan respons HTTP **200**. Konfigurasi PM2 menggunakan `HOST=0.0.0.0` agar staf bisa membuka dashboard dari jaringan museum. Gunakan `http://127.0.0.1:8001/` di TV dan `http://IP-MINI-PC:8001/admin/` di komputer staf. Ganti `IP-MINI-PC` dengan alamat jaringan mini PC.
+
+### Jika PM2 melaporkan ENOENT pada dist/aerial/index.json
+
+Hentikan proses dengan `pm2 stop museum-gumuk-pasir`. Dari direktori proyek, jalankan `npm run build` dan pastikan `dist/index.html` serta `dist/aerial/index.json` tersedia. Jika build berhasil, jalankan `pm2 restart ecosystem.config.cjs --update-env`. Periksa status dengan `pm2 status` dan respons server dengan `curl -I http://127.0.0.1:8001/`.
 
 ### Menjalankan server otomatis saat boot
 

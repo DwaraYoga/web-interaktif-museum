@@ -1,11 +1,15 @@
-import { mkdir, readdir, stat, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const folder = "foto udara gumuk pasir";
 const output = "public/aerial";
 const photos = [];
 await mkdir(output, { recursive: true });
-for (const name of await readdir(folder)) {
+const sources = await readdir(folder).catch((error) => {
+  if (error.code === "ENOENT") return [];
+  throw error;
+});
+for (const name of sources) {
   const match = name.match(
     /^(\d+)\s*[. -]+.*?((?:19|20)\d{2})\D*\.(?:jpe?g|png|webp)$/i,
   );
@@ -38,12 +42,38 @@ for (const name of await readdir(folder)) {
     points: [],
   });
 }
-photos.sort((a, b) => a.order - b.order);
-if (
-  !photos.length ||
-  new Set(photos.map((photo) => photo.id)).size !== photos.length
-)
-  throw Error(
-    "Periksa nomor dan tahun foto udara. Gunakan satu foto per tahun.",
+if (!photos.length) {
+  const manifest = await readFile(output + "/index.json", "utf8").catch(
+    (error) => {
+      if (error.code === "ENOENT")
+        throw Error(
+          "Pulihkan public/aerial/ dari Git atau sediakan folder foto udara gumuk pasir/ sebelum build.",
+        );
+      throw error;
+    },
   );
-await writeFile(output + "/index.json", JSON.stringify(photos, null, 2));
+  const archive = JSON.parse(manifest);
+  if (!Array.isArray(archive) || !archive.length)
+    throw Error(
+      "Daftar foto di public/aerial/index.json kosong atau tidak valid.",
+    );
+  for (const photo of archive) {
+    const path = "public" + photo.image;
+    const file = await stat(path);
+    if (!file.isFile() || !file.size)
+      throw Error("Periksa berkas foto " + path);
+  }
+  console.log(
+    "Menggunakan " + archive.length + " foto WebP dari public/aerial/.",
+  );
+} else {
+  photos.sort((a, b) => a.order - b.order);
+  if (
+    !photos.length ||
+    new Set(photos.map((photo) => photo.id)).size !== photos.length
+  )
+    throw Error(
+      "Periksa nomor dan tahun foto udara. Gunakan satu foto per tahun.",
+    );
+  await writeFile(output + "/index.json", JSON.stringify(photos, null, 2));
+}

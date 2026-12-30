@@ -14,6 +14,14 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { seed } from "./seed.mjs";
 import { maxUploadBytes } from "./src/upload-limit.mjs";
+process.chdir(import.meta.dirname);
+if (!existsSync("dist/index.html") || !existsSync("dist/aerial/index.json")) {
+  throw Error(
+    "Hasil build belum lengkap. Jalankan npm run build di " +
+      process.cwd() +
+      " sebelum memulai server.",
+  );
+}
 const app = Fastify({ bodyLimit: 1024 * 1024 });
 mkdirSync("data/uploads", { recursive: true });
 const keyPath = "data/admin.key";
@@ -165,11 +173,9 @@ app.register(
         )
           webp = req.body;
       } catch {
-        return reply
-          .code(400)
-          .send({
-            error: "Gambar gagal dibaca. Periksa berkas dan resolusinya.",
-          });
+        return reply.code(400).send({
+          error: "Gambar gagal dibaca. Periksa berkas dan resolusinya.",
+        });
       }
       const name = randomUUID() + ".webp";
       const temporary = "data/" + name + ".tmp";
